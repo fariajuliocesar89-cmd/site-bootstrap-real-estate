@@ -1,0 +1,41 @@
+/* Ajustes personalizados para complementar o Bootstrap */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.banner {
+    background-attachment: fixed;
+}
+
+.card {
+    transition: transform 0.3s ease;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+.blockquote {
+    font-size: 1.1rem;
+    font-style: italic;
+    border-left: 5px solid #0d6efd;
+    padding-left: 20px;
+}
+
+footer {
+    border-top: 1px solid #444;
+}
+
+/* Responsividade adicional se necessário */
+@media (max-width: 768px) {
+    .banner h1 {
+        font-size: 2.5rem;
+    }
+}

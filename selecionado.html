@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Imóvel - Imobiliária Horizonte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Imobiliária Horizonte</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Detalhes do Item -->
+    <main class="container py-5">
+        <div class="row" id="detalhes-imovel">
+            <!-- Conteúdo será preenchido via JavaScript para simular a seleção -->
+            <div class="col-md-6">
+                <img id="imovel-img" src="" class="img-fluid rounded shadow" alt="Imagem do Imóvel">
+            </div>
+            <div class="col-md-6">
+                <h2 id="imovel-titulo" class="mt-3 mt-md-0"></h2>
+                <p id="imovel-descricao" class="lead text-muted"></p>
+                <h3 id="imovel-preco" class="text-primary mb-4"></h3>
+                <button class="btn btn-success btn-lg">Tenho Interesse</button>
+                <hr>
+                <a href="index.html" class="btn btn-outline-secondary">Voltar para a lista</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2026 Imobiliária Horizonte. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulação simples de dados para exibir o item correto
+        const dadosImoveis = {
+            '1': {
+                titulo: 'Casa Moderna com Piscina',
+                descricao: 'Esta magnífica residência oferece o que há de melhor em conforto e sofisticação. Com 3 suítes amplas, uma cozinha planejada integrada à sala de estar e uma área externa com piscina privativa, é o lugar ideal para sua família. Localizada em bairro nobre com segurança 24h.',
+                preco: 'R$ 850.000',
+                imagem: 'img/5dl9QImlHu9g.jpg'
+            },
+            '2': {
+                titulo: 'Apartamento Vista Mar',
+                descricao: 'Desfrute do nascer do sol todos os dias neste apartamento de alto padrão. Conta com 2 quartos (1 suíte), varanda gourmet com fechamento em vidro e 2 vagas de garagem. O condomínio oferece infraestrutura completa com academia, sauna e salão de festas.',
+                preco: 'R$ 450.000',
+                imagem: 'img/Tz0W9dBPc1tL.jpg'
+            },
+            '3': {
+                titulo: 'Mansão Contemporânea',
+                descricao: 'Projeto arquitetônico exclusivo com linhas retas e grandes vãos de iluminação natural. Possui 4 quartos, escritório, cinema particular e um jardim vertical deslumbrante. Acabamento em mármore e automação residencial completa.',
+                preco: 'R$ 1.200.000',
+                imagem: 'img/tBpEcN29OC4g.jpg'
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id') || '1'; // Padrão para o item 1 se não houver ID
+        const imovel = dadosImoveis[id];
+
+        if (imovel) {
+            document.getElementById('imovel-titulo').innerText = imovel.titulo;
+            document.getElementById('imovel-descricao').innerText = imovel.descricao;
+            document.getElementById('imovel-preco').innerText = imovel.preco;
+            document.getElementById('imovel-img').src = imovel.imagem;
+        }
+    </script>
+</body>
+</html>
